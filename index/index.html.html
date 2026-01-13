@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Yuli ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root{
+      --pink:#ff6b9c; --soft:#ffeef4; --ink:#333; --lily:#f6e6f2;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+      background:linear-gradient(135deg,#ffd1dc,var(--soft)); color:var(--ink);
+      overflow-x:hidden;
+    }
+    .wrap{max-width:920px;margin:auto;padding:48px 20px}
+    .card{
+      background:#fff;border-radius:22px;padding:28px 26px;margin-bottom:34px;
+      box-shadow:0 18px 40px rgba(0,0,0,.12)
+    }
+    h1,h2{margin:.2em 0 .6em 0;font-weight:600}
+    p{line-height:1.8;margin:.8em 0}
+    .muted{opacity:.75}
+    .row{display:flex;flex-wrap:wrap;gap:10px}
+    button{
+      padding:12px 22px;border:0;border-radius:999px;cursor:pointer;
+      background:var(--pink);color:#fff;font-size:16px
+    }
+    button.ghost{background:#f7d6e2;color:#6b2b40}
+    input{
+      width:100%;max-width:420px;padding:12px 14px;border-radius:14px;
+      border:1px solid #f0c6d6;font-size:16px
+    }
+    .hidden{display:none}
+    .divider{height:1px;background:#f3c8d7;margin:18px 0}
+    .chips button{background:#f7d6e2;color:#6b2b40}
+
+    .lilies{position:fixed; inset:0; pointer-events:none}
+    .lilies span{
+      position:absolute; font-size:22px; opacity:.15; animation:rise 18s linear infinite;
+    }
+    @keyframes rise{from{transform:translateY(120vh)}to{transform:translateY(-20vh)}}
+  </style>
+</head>
+<body>
+
+<audio id="bgm" autoplay loop>
+  <source src="romantic-music.mp3" type="audio/mpeg" />
+</audio>
+<audio id="bgmFinal" loop class="hidden">
+  <source src="romantic-soft.mp3" type="audio/mpeg" />
+</audio>
+<audio id="fail"><source src="fail.mp3" type="audio/mpeg" /></audio>
+
+<div class="hearts" id="hearts"></div>
+<div class="lilies" id="lilies"></div>
+<div class="wrap">
+
+  <div class="card" id="intro">
+    <h1>Hey Yuli 🌸</h1>
+    <p>
+      I don’t really know how to start things like this.
+      I just know I wanted to do something a bit different.
+    </p>
+    <p>
+      This page isn’t perfect. It’s not trying to be impressive.
+      It’s just… us. Or at least how it feels inside my head when I think about you.
+    </p>
+    <p class="muted">
+      Read slowly. Smile if you want. Take breaks if you want.
+      There’s no rush here.
+    </p>
+    <div class="divider"></div>
+    <button onclick="go('p1')">Start</button>
+  </div>
+
+  <div class="card hidden" id="p1">
+    <h2>Phase 1</h2>
+    <p>
+      Okay, first little thing.
+      This one is simple if you pay attention.
+    </p>
+    <p>
+      Look for the answer in the song from my Instagram note.
+      Not the lyrics. Not the comments.
+      Something people usually ignore.
+    </p>
+    <p class="muted">Hint: movie titles are louder than they seem.</p>
+    <div class="row chips">
+      <button onclick="pick1('sweet')">sweet</button>
+      <button onclick="pick1('forever')">forever</button>
+      <button onclick="pick1('promise')">promise</button>
+      <button onclick="pick1('heart')">heart</button>
+      <button onclick="pick1('kiss')">kiss</button>
+      <button onclick="pick1('care')">care</button>
+      <button onclick="pick1('together')">together</button>
+      <button onclick="pick1('dream')">dream</button>
+      <button onclick="pick1('always')">always</button>
+      <button onclick="pick1('us')">us</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="p2">
+    <h2>Phase 2</h2>
+    <p>
+      Let’s slow down a bit.
+      This one is easier, but it makes you think.
+    </p>
+    <p>
+      I’m always there when you need me.
+      I’m quiet, but I listen.
+      I don’t speak, but I understand.
+    </p>
+    <p><strong>What am I?</strong></p>
+    <input id="riddle" placeholder="type your answer" />
+    <div class="row" style="margin-top:12px">
+      <button onclick="check2()">Submit</button>
+      <button class="ghost" onclick="failSound()">Hmm…</button>
+    </div>
+    <p id="h2a" class="muted hidden">Hint (10s): you have one in your pocket.</p>
+    <p id="h2b" class="muted hidden">Hint (20s): we use it to talk.</p>
+  </div>
+    <p id="h2a" class="muted hidden">Hint (10s): you don’t buy it.</p>
+    <p id="h2b" class="muted hidden">Hint (20s): we give it without thinking.</p>
+    <p class="muted">No pressure. Think about us.</p>
+  </div>
+
+  <div class="card hidden" id="p3">
+    <h2>Phase 3</h2>
+    <p>
+      I don’t want to talk about distance.
+      I don’t like that word when it comes to us.
+    </p>
+    <p>
+      I think about moments instead.
+      About how easy it feels to talk to you.
+      About how natural everything became.
+    </p>
+    <p class="muted">
+      Before continuing, let’s play something small.
+    </p>
+    <p>
+      Click the memories that feel like us.
+      Choose <strong>three</strong>.
+    </p>
+    <div class="row chips" id="memoryGame">
+      <button onclick="pickMem(this)">Late night talks</button>
+      <button onclick="pickMem(this)">Awkward silence</button>
+      <button onclick="pickMem(this)">Gaming together</button>
+      <button onclick="pickMem(this)">Missed calls</button>
+      <button onclick="pickMem(this)">Laughing randomly</button>
+      <button onclick="pickMem(this)">Being bored</button>
+    </div>
+    <p class="muted" id="memNote">Pick carefully 💗</p>
+  </div>
+
+  <div class="card hidden" id="p4">
+    <h2>Phase 4</h2>
+    <p>
+      Relationships aren’t built by waiting.
+      They’re built by choosing.
+      Again and again.
+    </p>
+    <p class="muted">Clicking counts more than waiting.</p>
+  </div>
+
+  <div class="card hidden" id="p5">
+    <h2>Final Phase</h2>
+    <p>
+      Almost there.
+      This last part isn’t a riddle.
+    </p>
+    <p>
+      Check my profile on the platform where we first met.
+      You’ll find something there.
+    </p>
+    <input id="finalPass" placeholder="password" />
+    <button onclick="checkFinal()">Unlock</button>
+  </div>
+
+  <div class="card hidden" id="final">
+    <h2>Yuli & Isaac ❤️</h2>
+    <p>
+      This isn’t a story with a big beginning.
+      There was no dramatic moment, no perfect timing.
+      Just two people talking… and not wanting to stop.
+    </p>
+    <p>
+      Yuli showed up in Isaac’s life quietly.
+      In messages. In laughs. In moments that didn’t feel important at first,
+      but slowly became necessary.
+    </p>
+    <p>
+      Isaac didn’t notice the exact second it happened,
+      but one day he realized something:
+      thinking about Yuli felt natural.
+      Like breathing. Like home.
+    </p>
+    <p>
+      They shared games, random conversations,
+      jokes that made no sense to anyone else,
+      and silences that never felt uncomfortable.
+    </p>
+    <p>
+      This story isn’t finished.
+      It doesn’t have an ending yet.
+      It’s written slowly, honestly,
+      one day at a time.
+    </p>
+    <p>
+      And if there’s one thing this story knows for sure,
+      it’s that Yuli and Isaac chose each other.
+      Not once.
+      But again and again.
+    </p>
+    <p class="muted">
+      Happy one month ❤️
+      This is only the beginning.
+    </p>
+  </div>
+
+  <!-- secret bonus -->
+  <div class="card hidden" id="bonus">
+    <h2>What if it went wrong?</h2>
+    <p>
+      Maybe this was never meant to last.
+      Maybe it was just words on a screen.
+    </p>
+    <p>
+      Messages unanswered.
+      Calls ignored.
+      Games left unfinished.
+    </p>
+    <p>
+      Maybe Yuli became a memory,
+      and Isaac became someone she used to know.
+    </p>
+    <p>
+      Some stories don’t survive.
+      They fade.
+      They rot.
+    </p>
+    <p class="muted">
+      This is the version that never happened.
+    </p>
+  </div>
+
+</div>
+
+<script>
+  const bgm=document.getElementById('bgm'); bgm.volume=.22;
+  const bgmFinal=document.getElementById('bgmFinal'); bgmFinal.volume=.18;
+
+  function go(id){
+    document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    if(id==='final'){ bgm.pause(); bgmFinal.play(); }
+  }
+
+  function pick1(v){ v==='sweet'?go('p2'):alert('Try again ❤️'); }
+  function failSound(){ document.getElementById('fail').play(); }
+
+  let s2=0;
+  const h2a=document.getElementById('h2a');
+  const h2b=document.getElementById('h2b');
+  setInterval(()=>{
+    if(!document.getElementById('p2').classList.contains('hidden')){
+      s2++;
+      if(s2===10)h2a.classList.remove('hidden');
+      if(s2===20)h2b.classList.remove('hidden');
+    }
+  },1000);
+
+  function check2(){
+    const v=document.getElementById('riddle').value.toLowerCase().trim();
+    if(v==='phone' || v==='my phone'){ go('p3'); }
+    else failSound();
+  }
+
+  // phase 3 mini-game
+  let memCount=0;
+  function pickMem(btn){
+    if(btn.classList.contains('chosen')) return;
+    btn.classList.add('chosen');
+    btn.style.background='var(--pink)';
+    btn.style.color='#fff';
+    memCount++;
+    if(memCount===3){ setTimeout(()=>go('p4'),1200); }
+  }
+
+  // phase 4 clicks
+  const p4=document.getElementById('p4');
+  let clicks=0;
+  const btn=document.createElement('button');
+  btn.textContent='Click me 💗';
+  btn.onclick=()=>{
+    clicks++;
+    btn.textContent=`Clicked ${clicks}/50`;
+    spawnLily();
+    if(clicks>=50){ btn.textContent='Continue'; btn.onclick=()=>go('p5'); }
+  };
+  p4.appendChild(btn);
+
+  function checkFinal(){
+    const v=document.getElementById('finalPass').value.trim().toLowerCase();
+    if(v==='love'){ go('final'); }
+    else failSound();
+  }
+
+  // lilies background (continuous, soft)
+  const lilies=document.getElementById('lilies');
+
+  function spawnLily(){
+    const l=document.createElement('span');
+    l.textContent='🌸';
+    l.style.left=Math.random()*100+'%';
+    l.style.top='110%';
+    l.style.animationDuration=(14+Math.random()*10)+'s';
+    lilies.appendChild(l);
+    setTimeout(()=>l.remove(),26000);
+  }
+
+  // steady, non-saturating flow
+  setInterval(spawnLily,1200);
+
+  // secret button
+  const secret=document.createElement('div');
+  secret.style.position='fixed';
+  secret.style.top='0';
+  secret.style.left='0';
+  secret.style.width='30px';
+  secret.style.height='30px';
+  secret.style.cursor='pointer';
+  secret.onclick=()=>go('bonus');
+  document.body.appendChild(secret);
+</script>
+
+</body>
+</html>
